@@ -1,0 +1,28 @@
+{
+	"app": { "title": "Kanban" },
+	"nav": { "home": "Startseite", "settings": "Einstellungen", "boards": "Boards" },
+	"board": {
+	  "title": "Produkt-Board",
+	  "addList": "Liste hinzufügen",
+	  "listTitlePlaceholder": "Listentitel"
+	},
+	"list": {
+	  "rename": "Umbenennen",
+	  "delete": "Liste löschen",
+	  "addIssue": "Aufgabe hinzufügen",
+	  "empty": "Noch keine Aufgaben",
+	  "deleteTitle": "„{title}“ löschen?",
+	  "deleteWarning": "Dadurch werden die Liste und ihre {count} Aufgabe entfernt. Dies kann nicht rückgängig gemacht werden. | Dadurch werden die Liste und ihre {count} Aufgaben entfernt. Dies kann nicht rückgängig gemacht werden."
+	},
+	"issue": {
+	  "addTitle": "Aufgabe hinzufügen",
+	  "editTitle": "Aufgabe bearbeiten",
+	  "title": "Titel",
+	  "titlePlaceholder": "Aufgabentitel",
+	  "description": "Beschreibung",
+	  "priority": "Priorität",
+	  "labels": "Labels"
+	},
+	"priority": { "low": "Niedrig", "medium": "Mittel", "high": "Hoch" },
+	"common": { "save": "Speichern", "delete": "Löschen", "add": "Hinzufügen", "cancel": "Abbrechen" }
+}

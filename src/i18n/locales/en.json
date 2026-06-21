@@ -1,0 +1,28 @@
+{
+	"app": { "title": "Kanban" },
+	"nav": { "home": "Home", "settings": "Settings", "boards": "Boards" },
+	"board": {
+	  "title": "Product Board",
+	  "addList": "Add list",
+	  "listTitlePlaceholder": "List title"
+	},
+	"list": {
+	  "rename": "Rename",
+	  "delete": "Delete list",
+	  "addIssue": "Add issue",
+	  "empty": "No issues yet",
+	  "deleteTitle": "Delete \"{title}\"?",
+	  "deleteWarning": "This removes the list and its {count} issue. This cannot be undone. | This removes the list and its {count} issues. This cannot be undone."
+	},
+	"issue": {
+	  "addTitle": "Add issue",
+	  "editTitle": "Edit issue",
+	  "title": "Title",
+	  "titlePlaceholder": "Issue title",
+	  "description": "Description",
+	  "priority": "Priority",
+	  "labels": "Labels"
+	},
+	"priority": { "low": "Low", "medium": "Medium", "high": "High" },
+	"common": { "save": "Save", "delete": "Delete", "add": "Add", "cancel": "Cancel" }
+}
