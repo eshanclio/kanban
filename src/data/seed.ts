@@ -1,4 +1,4 @@
-import type { Label, List } from "@/types/board"
+import type { Label, List } from "@/components/custom/kanban/types"
 
 export const LABEL_PALETTE: Label[] = [
 	{ id: "lbl-bug", name: "Bug", color: "#ef4444" },

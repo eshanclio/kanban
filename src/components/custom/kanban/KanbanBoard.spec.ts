@@ -4,11 +4,12 @@ import { render, screen, fireEvent } from "@testing-library/vue"
 import KanbanBoard from "./KanbanBoard.vue"
 import { boardKey } from "@/components/custom/kanban/boardKey"
 import { useBoard } from "@/components/custom/kanban/useBoard"
+import { createSeedLists, LABEL_PALETTE } from "@/data/seed"
 
 function renderBoard() {
 	const Wrapper = defineComponent({
 		setup() {
-			provide(boardKey, useBoard())
+			provide(boardKey, useBoard(createSeedLists(), LABEL_PALETTE))
 			return () => h(KanbanBoard)
 		},
 	})

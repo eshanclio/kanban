@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest"
 import { useBoard } from "./useBoard"
-import type { IssueInput } from "@/types/board"
+import type { IssueInput } from "./types"
+import { createSeedLists, LABEL_PALETTE } from "@/data/seed"
+
+const makeBoard = () => useBoard(createSeedLists(), LABEL_PALETTE)
 
 const issueInput = (over: Partial<IssueInput> = {}): IssueInput => ({
 	title: "New issue",
@@ -11,13 +14,13 @@ const issueInput = (over: Partial<IssueInput> = {}): IssueInput => ({
 })
 
 describe("useBoard", () => {
-	it("seeds three lists", () => {
-		const board = useBoard()
+	it("initializes with the provided lists", () => {
+		const board = makeBoard()
 		expect(board.lists.map((l) => l.title)).toEqual(["Backlog", "In Progress", "Done"])
 	})
 
 	it("addList appends a list and returns true", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const ok = board.addList("	QA	")
 		expect(ok).toBe(true)
 		expect(board.lists.at(-1)?.title).toBe("QA")
@@ -25,14 +28,14 @@ describe("useBoard", () => {
 	})
 
 	it("addList rejects an empty title", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const before = board.lists.length
 		expect(board.addList("	 ")).toBe(false)
 		expect(board.lists.length).toBe(before)
 	})
 
 	it("renameList updates the title and ignores empty titles", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const id = board.lists[0].id
 		board.renameList(id, "Ideas")
 		expect(board.lists[0].title).toBe("Ideas")
@@ -41,14 +44,14 @@ describe("useBoard", () => {
 	})
 
 	it("deleteList removes the list", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const id = board.lists[0].id
 		board.deleteList(id)
 		expect(board.lists.find((l) => l.id === id)).toBeUndefined()
 	})
 
 	it("addIssue appends to the right list and rejects empty titles", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const id = board.lists[2].id // Done, empty
 		expect(board.addIssue(id, issueInput({ title: "Ship it" }))).toBe(true)
 		expect(board.lists[2].issues.at(-1)?.title).toBe("Ship it")
@@ -57,7 +60,7 @@ describe("useBoard", () => {
 	})
 
 	it("updateIssue mutates the matching issue", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const list = board.lists[1]
 		const issue = list.issues[0]
 		board.updateIssue(list.id, issue.id, issueInput({ title: "Renamed", priority: "low" }))
@@ -66,7 +69,7 @@ describe("useBoard", () => {
 	})
 
 	it("deleteIssue removes the matching issue", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const list = board.lists[1]
 		const issueId = list.issues[0].id
 		board.deleteIssue(list.id, issueId)
@@ -74,7 +77,7 @@ describe("useBoard", () => {
 	})
 
 	it("moveIssue moves an issue to another list at the given index", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const backlog = board.lists[0]
 		const done = board.lists[2] // empty
 		const issue = backlog.issues[0]
@@ -84,7 +87,7 @@ describe("useBoard", () => {
 	})
 
 	it("moveIssue reorders within the same list (post-removal index)", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const backlog = board.lists[0] // [first, second]
 		const first = backlog.issues[0]
 		const second = backlog.issues[1]
@@ -94,7 +97,7 @@ describe("useBoard", () => {
 	})
 
 	it("moveIssue clamps an out-of-range index", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const backlog = board.lists[0]
 		const done = board.lists[2]
 		const issue = backlog.issues[0]
@@ -103,7 +106,7 @@ describe("useBoard", () => {
 	})
 
 	it("moveIssue is a no-op on unknown ids", () => {
-		const board = useBoard()
+		const board = makeBoard()
 		const backlog = board.lists[0]
 		const before = backlog.issues.map((i) => i.id)
 		board.moveIssue("nope", "nope", backlog.id, 0)

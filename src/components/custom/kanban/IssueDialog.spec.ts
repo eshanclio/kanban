@@ -4,12 +4,13 @@ import { render, screen, fireEvent } from "@testing-library/vue"
 import IssueDialog from "./IssueDialog.vue"
 import { boardKey } from "@/components/custom/kanban/boardKey"
 import { useBoard } from "@/components/custom/kanban/useBoard"
-import type { IssueInput } from "@/types/board"
+import { createSeedLists, LABEL_PALETTE } from "@/data/seed"
+import type { IssueInput } from "./types"
 
 function renderDialog(props: Record<string, unknown>, onSubmit?: (d: IssueInput) => void) {
 	const Wrapper = defineComponent({
 		setup() {
-			provide(boardKey, useBoard())
+			provide(boardKey, useBoard(createSeedLists(), LABEL_PALETTE))
 			const open = ref(true)
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			return () =>

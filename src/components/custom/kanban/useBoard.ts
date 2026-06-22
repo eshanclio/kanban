@@ -1,6 +1,5 @@
 import { reactive } from "vue"
-import type { IssueInput, Label, List } from "@/types/board"
-import { createSeedLists, LABEL_PALETTE } from "@/data/seed"
+import type { IssueInput, Label, List } from "./types"
 
 export interface BoardApi {
 	lists: List[]
@@ -14,8 +13,8 @@ export interface BoardApi {
 	moveIssue(fromListId: string, issueId: string, toListId: string, toIndex: number): void
 }
 
-export function useBoard(): BoardApi {
-	const lists = reactive<List[]>(createSeedLists())
+export function useBoard(initialLists: List[], labelPalette: Label[]): BoardApi {
+	const lists = reactive<List[]>(initialLists)
 
 	const findList = (listId: string) => lists.find((l) => l.id === listId)
 
@@ -91,7 +90,7 @@ export function useBoard(): BoardApi {
 
 	return {
 		lists,
-		labelPalette: LABEL_PALETTE,
+		labelPalette,
 		addList,
 		renameList,
 		deleteList,

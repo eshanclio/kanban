@@ -3,6 +3,7 @@ import { defineComponent, h, provide } from "vue"
 import { render } from "@testing-library/vue"
 import { boardKey, useBoardApi } from "./boardKey"
 import { useBoard } from "./useBoard"
+import { createSeedLists, LABEL_PALETTE } from "@/data/seed"
 
 describe("useBoardApi", () => {
 	it("returns the provided board api", () => {
@@ -16,7 +17,7 @@ describe("useBoardApi", () => {
 		})
 		const Parent = defineComponent({
 			setup() {
-				provide(boardKey, useBoard())
+				provide(boardKey, useBoard(createSeedLists(), LABEL_PALETTE))
 				return () => h(Child)
 			},
 		})

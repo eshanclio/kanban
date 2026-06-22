@@ -4,14 +4,15 @@ import { render, screen } from "@testing-library/vue"
 import KanbanList from "./KanbanList.vue"
 import { boardKey } from "@/components/custom/kanban/boardKey"
 import { useBoard } from "@/components/custom/kanban/useBoard"
-import type { Issue, List } from "@/types/board"
+import { createSeedLists, LABEL_PALETTE } from "@/data/seed"
+import type { Issue, List } from "./types"
 import { createDragAndDrop } from "@/lib/dnd"
 import { dndKey } from "@/lib/dnd/dndKey"
 
 function renderList(list: List) {
 	const Wrapper = defineComponent({
 		setup() {
-			provide(boardKey, useBoard())
+			provide(boardKey, useBoard(createSeedLists(), LABEL_PALETTE))
 			return () => h(KanbanList, { list })
 		},
 	})
@@ -22,7 +23,7 @@ function renderListWithDnd(list: List) {
 	const dnd = createDragAndDrop<Issue>()
 	const Wrapper = defineComponent({
 		setup() {
-			provide(boardKey, useBoard())
+			provide(boardKey, useBoard(createSeedLists(), LABEL_PALETTE))
 			provide(dndKey, dnd)
 			return () => h(KanbanList, { list })
 		},

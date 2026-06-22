@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/vue"
 import IssueCard from "./IssueCard.vue"
 import { createDragAndDrop } from "@/lib/dnd"
 import { dndKey } from "@/lib/dnd/dndKey"
-import type { Issue } from "@/types/board"
+import type { Issue } from "./types"
 
 const issue: Issue = {
 	id: "i1",
